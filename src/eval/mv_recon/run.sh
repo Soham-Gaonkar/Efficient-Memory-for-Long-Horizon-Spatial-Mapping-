@@ -1,0 +1,21 @@
+#!/bin/bash
+
+set -e
+workdir='..'
+# sohamg/ (shared ckpt + datasets) = OVGGT/../..   ;  project outputs = OVGGT/../outputs
+model_name='OVGGT'
+ckpt_name='checkpoints'
+model_weights="${workdir}/../../ckpt/${ckpt_name}.pth"
+data_root="${workdir}/../../datasets/7scenes"
+output_root="${workdir}/../outputs/eval_results"
+max_frames='300'
+
+output_dir="${output_root}/mv_recon/${model_name}_${ckpt_name}"
+echo "$output_dir"
+accelerate launch --num_processes 2 --main_process_port 29602 ./eval/mv_recon/launch.py \
+    --weights "$model_weights" \
+    --output_dir "$output_dir" \
+    --model_name "$model_name" \
+    --max_frames "$max_frames" \
+    --data_root "$data_root"
+     

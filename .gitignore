@@ -1,0 +1,10 @@
+.vscode/
+ckpt/
+__pycache__/
+*.pyc
+.gradio/
+eval_results/
+research/weights/
+*.pt
+*.npz
+*.ply
